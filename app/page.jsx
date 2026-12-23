@@ -96,15 +96,28 @@ export default function Home() {
         </header>
 
         <div className="stats">
+          <div><b><Count to={20} suffix="+" /></b>projects built</div>
+          <div><b><Count to={30} suffix="+" /></b>technologies and tools</div>
           <div><b><Count to={10} suffix="+" /></b>international hackathons</div>
-          <div><b><Count to={96} suffix="th" /></b>percentile in NSTC</div>
           <div><b><Count to={3.81} decimals={2} /></b>CGPA out of 4.00</div>
-          <div><b><Count to={10} suffix="/10" /></b>Harvard CS50x Puzzle Day puzzles solved</div>
-          <div><b><Count to={76} suffix="th" /></b>place in MIT’s M(IT)² coding competition</div>
+          <div><b><Count to={96} suffix="th" /></b>percentile in NSTC</div>
+          <div><b><Count to={10} suffix="/10" /></b>CS50x Puzzle Day puzzles</div>
+          <div><b><Count to={76} suffix="th" /></b>place, MIT M(IT)² contest</div>
         </div>
         <div className="marquee" aria-hidden="true"><div>{[...Object.entries(icons), ...Object.entries(icons)].map(([n, I], i) => <I key={n + i} />)}</div></div>
 
-        <section id="about"><h2>About me</h2><div className="about">{about.map(t => <p key={t}>{t}</p>)}</div></section>
+        <section id="about"><h2>About me</h2>
+  <div className="about">{about.map(t => <p key={t}>{t}</p>)}</div>
+  <div className="focus">
+    {[
+      ["Machine learning", "PhishGuard compares Random Forest, Logistic Regression and Decision Tree models to detect phishing URLs."],
+      ["LLMs, RAG and agents", "LegalAid Pakistan, PakCyber.ai, a university knowledge assistant and CrewAI support agents."],
+      ["Computer vision and speech", "Smart Vision Aid uses YOLOv8, OCR and Vosk. I’ve also built a voice assistant with Whisper."],
+      ["Full stack and APIs", "Supervisor Outreach Agent, VeriLex AI and NetScope, using React, Next.js, FastAPI and Express."],
+    ].map(([t, x]) => <div key={t}><h3>{t}</h3><p>{x}</p></div>)}
+  </div>
+  <ul className="roles">{["AI/ML Engineer", "LLM and RAG Developer", "Full Stack Developer", "Python Developer", "Computer Vision"].map(r => <li key={r}>{r}</li>)}</ul>
+</section>
 
         <section id="skills"><h2>Skills</h2>
           {Object.entries(skills).map(([group, list]) => <div key={group} className="group"><h3>{group}</h3>
