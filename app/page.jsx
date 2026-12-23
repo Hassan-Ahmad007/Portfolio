@@ -4,6 +4,7 @@ import * as S from "react-icons/si";
 import { TbBrandCSharp, TbBrandVscode, TbSql, TbCpu, TbEye, TbScan, TbBrain, TbDatabaseSearch, TbRobot, TbTrophy, TbMail, TbBrandLinkedin, TbMicrophone, TbBook, TbCash, TbMapPin, TbAlertTriangle } from "react-icons/tb";
 import { me, projects, fyp, volunteer, education, skills, awards, about } from "./data";
 import { Effects, Network, Count, Img } from "./effects";
+import Sparks from "./sparks";
 
 const icons = { Python: S.SiPython, "C++": S.SiCplusplus, JavaScript: S.SiJavascript, "C#": TbBrandCSharp, SQL: TbSql, Assembly: TbCpu,
   "Scikit-learn": S.SiScikitlearn, OpenCV: S.SiOpencv, YOLOv8: TbScan, LangChain: S.SiLangchain, FAISS: TbDatabaseSearch, "Hugging Face": S.SiHuggingface,
@@ -75,6 +76,7 @@ export default function Home() {
   return (
     <>
       <Effects />
+      <Sparks />
       <nav><strong>{me.name}</strong><span>
         {["About", "Skills", "Projects", "Hackathons", "Education", "Activities", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
       </span></nav>
