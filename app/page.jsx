@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import * as S from "react-icons/si";
-import { TbBrandCSharp, TbBrandVscode, TbSql, TbCpu, TbEye, TbScan, TbBrain, TbDatabaseSearch, TbRobot, TbTrophy, TbMail, TbBrandLinkedin } from "react-icons/tb";
+import { TbBrandCSharp, TbBrandVscode, TbSql, TbCpu, TbEye, TbScan, TbBrain, TbDatabaseSearch, TbRobot, TbTrophy, TbMail, TbBrandLinkedin, TbMicrophone, TbBook, TbCash, TbMapPin, TbAlertTriangle } from "react-icons/tb";
 import { me, projects, fyp, volunteer, education, skills, awards, about } from "./data";
 import { Effects, Network, Count, Img } from "./effects";
 
@@ -10,6 +10,7 @@ const icons = { Python: S.SiPython, "C++": S.SiCplusplus, JavaScript: S.SiJavasc
   LLMs: TbBrain, RAG: TbDatabaseSearch, "AI agents": TbRobot, React: S.SiReact, "Next.js": S.SiNextdotjs, "Node.js": S.SiNodedotjs, FastAPI: S.SiFastapi,
   Flask: S.SiFlask, "Tailwind CSS": S.SiTailwindcss, Bootstrap: S.SiBootstrap, HTML: S.SiHtml5, CSS: S.SiCss, MongoDB: S.SiMongodb, MySQL: S.SiMysql,
   Git: S.SiGit, GitHub: S.SiGithub, "VS Code": TbBrandVscode, Arduino: S.SiArduino };
+const fypIcons = [TbMicrophone, TbEye, TbBook, TbCash, TbMapPin, TbAlertTriangle];
 const hackathonNames = ["LegalAid Pakistan", "Vision Draft", "AI Support Triage", "Smart AI Tutor"];
 const events = { "LegalAid Pakistan": "HEC Generative AI Hackathon", "Vision Draft": "Lablab AI, IBM BOB", "AI Support Triage": "HackerRank Orchestrate", "Smart AI Tutor": "Lablab AI, AI Genesis" };
 const roles = ["AI/ML developer", "Full stack developer", "Hackathon builder"];
@@ -59,6 +60,7 @@ function ContactForm() {
     <label>Your email<input name="email" type="email" required autoComplete="email" /></label>
     <label className="wide">Subject<input name="subject" required /></label>
     <label className="wide">Message<textarea name="message" rows="5" required /></label>
+    <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" style={{ display: "none" }} />
     <button className="btn">Send message</button>
     <p role="status">{status}</p>
   </form>;
@@ -74,7 +76,7 @@ export default function Home() {
     <>
       <Effects />
       <nav><strong>{me.name}</strong><span>
-        {["About", "Skills", "Hackathons", "Projects", "Education", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
+        {["About", "Skills", "Projects", "Hackathons", "Education", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
       </span></nav>
       <main>
         <header className="hero">
@@ -107,23 +109,28 @@ export default function Home() {
             <ul className="skills">{list.map(n => { const I = icons[n]; return <li key={n}><I aria-hidden="true" />{n}</li>; })}</ul></div>)}
         </section>
 
-        <section className="feature">
+        <section id="projects" className="feature">
+          <span className="badge">Final year project</span>
           <div className="intro">
-            <div><p>Final year project</p><h2>{fyp.name}</h2><p>{fyp.text}</p><small>{fyp.stack}</small><p><Out href={fyp.url}>View code on GitHub</Out></p></div>
+            <div>
+              <h2>{fyp.name}</h2><p>{fyp.text}</p>
+              <ul className="chips">{fyp.stack.split(", ").map(t => <li key={t}>{t}</li>)}</ul>
+              <a className="btn" href={fyp.url} target="_blank" rel="noreferrer">View code on GitHub</a>
+            </div>
             <Cover name={fyp.name} Icon={TbEye} />
           </div>
-          <div className="modules">{fyp.points.map(([t, x]) => <div key={t}><h3>{t}</h3><p>{x}</p></div>)}</div>
+          <div className="modules">{fyp.points.map(([t, x], i) => { const I = fypIcons[i] || TbBrain; return <div key={t}><I aria-hidden="true" /><h3>{t}</h3><p>{x}</p></div>; })}</div>
+        </section>
+
+        <section><h2>More projects</h2>
+          <div className="filters">{["All", "AI/ML", "Full stack"].map(f => <button key={f} aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}</div>
+          <div className="grid">{others.map((p, i) => <Card key={filter + p.name} p={p} i={i} />)}</div>
+          <p><Out href={me.github}>See all repositories on GitHub</Out></p>
         </section>
 
         <section id="hackathons"><h2>Built at international hackathons</h2>
           <p className="lead">Selected projects from 10+ hackathons.</p>
           <div className="grid">{hacks.map((p, i) => <Card key={p.name} p={p} i={i} />)}</div>
-        </section>
-
-        <section id="projects"><h2>More projects</h2>
-          <div className="filters">{["All", "AI/ML", "Full stack"].map(f => <button key={f} aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}</div>
-          <div className="grid">{others.map((p, i) => <Card key={filter + p.name} p={p} i={i} />)}</div>
-          <p><Out href={me.github}>See all repositories on GitHub</Out></p>
         </section>
 
         <section id="education"><h2>Education</h2>

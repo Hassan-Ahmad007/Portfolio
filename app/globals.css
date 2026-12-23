@@ -106,3 +106,17 @@ input:focus,textarea:focus{border-color:var(--blue);outline:2px solid var(--blue
 form .btn{background:var(--blue);color:#fff;border-color:var(--blue);justify-self:start}
 footer .btn{display:inline-flex;align-items:center;gap:.5rem;max-width:100%;overflow-wrap:anywhere}
 @media(max-width:720px){form{grid-template-columns:1fr}.stats>div:last-child{grid-column:1/-1}}
+/* Final year project */
+.feature{margin:3rem 0;padding:clamp(1.25rem,4vw,3rem);border-radius:1.5rem;background:radial-gradient(40rem 30rem at 100% 0,#2747d999,transparent),#14213d;color:#fff;box-shadow:0 24px 60px #14213d40}
+.feature .badge{display:inline-block;color:#14213d;margin-bottom:1.5rem}
+.feature .intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:2rem;align-items:center;margin-bottom:2rem}
+.feature .intro>*{min-width:0}
+.feature h2{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 1rem}
+.feature .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1.2rem 0 1.5rem}
+.feature .chips li{margin:0;padding:.15rem .8rem;border:1px solid #ffffff40;border-radius:2rem;font-size:.95rem}
+.feature .btn{display:inline-block;background:#ffc531;border-color:#ffc531;color:#14213d}
+.feature .shot{aspect-ratio:4/3;border:3px solid #ffc531;border-radius:1rem}
+.feature .modules{grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.feature .modules>div{background:#ffffff0f;border-radius:1rem}
+.feature .modules svg{font-size:2rem;color:#ffc531;margin-bottom:.6rem}
+.feature .modules h3{margin-bottom:.4rem}
