@@ -76,7 +76,7 @@ export default function Home() {
     <>
       <Effects />
       <nav><strong>{me.name}</strong><span>
-        {["About", "Skills", "Projects", "Hackathons", "Education", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
+        {["About", "Skills", "Projects", "Hackathons", "Education", "Activities", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
       </span></nav>
       <main>
         <header className="hero">
@@ -141,7 +141,7 @@ export default function Home() {
           </div>)}
         </section>
 
-        <section><h2>Achievements</h2>
+        <section id="activities"><h2>Leadership and Activities</h2><h3 style={{ marginBottom: "1rem" }}>Achievements</h3>
           <div className="tiles">{awards.map(([t, x, u]) => <div key={t}><TbTrophy /><h3>{t}</h3><p>{x}</p><Out href={u}>Certificate</Out></div>)}</div>
         </section>
 
