@@ -3,9 +3,11 @@ import { useEffect, useState } from "react";
 import * as S from "react-icons/si";
 import { TbBrandCSharp, TbBrandVscode, TbSql, TbCpu, TbEye, TbScan, TbBrain, TbDatabaseSearch, TbRobot, TbTrophy, TbMail, TbBrandLinkedin, TbMicrophone, TbBook, TbCash, TbMapPin, TbAlertTriangle } from "react-icons/tb";
 import { me, projects as saved, fyp, volunteer, education, skills, awards, about } from "./data";
+import Nav from "./nav";
 import { fetchProjects } from "./supabase";
 import { Effects, Network, Count, Img } from "./effects";
 import Sparks from "./sparks";
+import ContactExtras from "./extras";
 
 const icons = { Python: S.SiPython, "C++": S.SiCplusplus, JavaScript: S.SiJavascript, "C#": TbBrandCSharp, SQL: TbSql, Assembly: TbCpu,
   "Scikit-learn": S.SiScikitlearn, OpenCV: S.SiOpencv, YOLOv8: TbScan, LangChain: S.SiLangchain, FAISS: TbDatabaseSearch, "Hugging Face": S.SiHuggingface,
@@ -80,9 +82,7 @@ export default function Home() {
     <>
       <Effects />
       <Sparks />
-      <nav><strong>{me.name}</strong><span>
-        {["About", "Skills", "Projects", "Hackathons", "Education", "Activities", "Contact"].map(s => <a key={s} href={`#${s.toLowerCase()}`}>{s}</a>)}
-      </span></nav>
+      <Nav />
       <main>
         <header className="hero">
           <Network />
@@ -90,7 +90,7 @@ export default function Home() {
             <p className="role" key={role}>{roles[role]}</p>
             <h1>I build AI systems and the web apps around them.</h1>
             <p>Computer Science graduate working across machine learning, RAG, AI agents and full stack development.</p>
-            <p className="actions"><a className="btn" href="#projects">View projects</a><a className="btn alt" href={me.cv} download>Download CV</a></p>
+            <p className="actions"><a className="btn" href="#projects">View projects</a><a className="btn alt" href="#contact">Get in touch</a></p>
           </div>
           <figure className="detect">
             <Img sources={["/photo.jpg", "/photo.jpeg", "/photo.png"]} alt={me.name} fallback={<div className="cover">Add public/photo.jpeg</div>} />
@@ -179,6 +179,7 @@ export default function Home() {
             <a className="btn alt" href={me.linkedin} target="_blank" rel="noreferrer"><TbBrandLinkedin /> LinkedIn</a>
             <a className="btn alt" href={me.github} target="_blank" rel="noreferrer"><S.SiGithub /> GitHub</a>
           </p>
+          <ContactExtras />
         </footer>
       </main>
     </>

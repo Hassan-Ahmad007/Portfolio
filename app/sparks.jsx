@@ -1,60 +1,37 @@
 "use client";
 import { useEffect } from "react";
 
-const colors = ["#2747d9", "#ffc531", "#8b5cf6", "#06b6d4"];
+const arrow = (fill, edge) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M3 2l21 10-9 3-4 9z' fill='%23${fill}' stroke='%23${edge}' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2`;
 
 export default function Sparks() {
+  // Ripple when someone taps or clicks
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let last = 0, start;
-
-    const spark = (x, y, size, dx, dy, time, ring) => {
+    const tap = e => {
       const el = document.createElement("span");
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      el.style.cssText = `position:fixed;left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px;border-radius:50%;pointer-events:none;z-index:8;` +
-        (ring ? `border:3px solid ${color}` : `background:${color};box-shadow:0 0 10px ${color}`);
+      el.style.cssText = `position:fixed;left:${e.clientX - 15}px;top:${e.clientY - 15}px;width:30px;height:30px;border-radius:50%;border:3px solid #2747d9;box-shadow:0 0 0 2px #ffc531;pointer-events:none;z-index:8`;
       document.body.appendChild(el);
-      el.animate(
-        [{ opacity: 1, transform: "translate(0,0) scale(1)" },
-         { opacity: 0, transform: `translate(${dx}px,${dy}px) scale(${ring ? 6 : 0})` }],
-        { duration: time, easing: "ease-out" }
-      ).onfinish = () => el.remove();
+      el.animate([{ transform: "scale(.3)", opacity: 1 }, { transform: "scale(2.5)", opacity: 0 }], 500).onfinish = () => el.remove();
     };
-
-    const move = e => {
-      if (e.pointerType !== "mouse" || e.timeStamp - last < 40) return;
-      last = e.timeStamp;
-      spark(e.clientX, e.clientY, 7, Math.random() * 30 - 15, Math.random() * 30, 600);
-    };
-    const down = e => { start = [e.clientX, e.clientY]; };
-    const up = e => {
-      if (!start || Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 10) return;
-      spark(e.clientX, e.clientY, 20, 0, 0, 600, true);
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2;
-        spark(e.clientX, e.clientY, 9, Math.cos(a) * 60, Math.sin(a) * 60, 700);
-      }
-    };
-
-    addEventListener("pointermove", move);
-    addEventListener("pointerdown", down);
-    addEventListener("pointerup", up);
-    return () => {
-      removeEventListener("pointermove", move);
-      removeEventListener("pointerdown", down);
-      removeEventListener("pointerup", up);
-    };
+    addEventListener("click", tap);
+    return () => removeEventListener("click", tap);
   }, []);
 
   return <style>{`
-    body .ring{border:0;background:none;mask:none;-webkit-mask:none;border-radius:50%}
-    body .ring::before{content:"";position:absolute;inset:0;border-radius:50%;
-      background:conic-gradient(#2747d9,#8b5cf6,#06b6d4,#ffc531,#2747d9);
-      -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));
-      mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 calc(100% - 2px));
-      animation:spin 1.5s linear infinite}
-    body .ring.big{background:#8b5cf626}
-    body .dot{border-radius:50%;background:#ffc531;box-shadow:0 0 12px 4px #ffc53199}
-    @keyframes spin{to{rotate:360deg}}
+    .dot,.ring{display:none!important}
+    body,body.cursor{cursor:${arrow("14213d", "ffc531")},auto!important}
+    body a,body button{cursor:${arrow("ffc531", "14213d")},pointer!important}
+    body input,body textarea{cursor:text!important}
+
+    body .topnav .brand b{background:#14213d;color:#ffc531}
+    body .topnav .menu a:hover{color:#14213d;background:#ffc53133}
+    body .topnav .menu a.on{color:#14213d}
+    body .topnav .menu a::after{background:#ffc531}
+    @media(max-width:900px){
+      body .topnav .menu a,body .topnav .menu a:hover{color:#fff}
+      body .topnav .menu a.on{color:#ffc531}
+    }
+    body .focus>div:hover,body .stats>div:hover,body .tiles>div:hover,body article:hover{
+      background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#2747d9,#14213d,#ffc531) border-box}
   `}</style>;
 }
