@@ -1,6 +1,6 @@
 const gh = "https://github.com/Hassan-Ahmad007";
 export const me = {
-  name: "Hassan Ahmad Dar", email: "hubutt0525@gmail.com", github: gh,
+  name: "Hassan Ahmad Dar", email: "hbutt0525@gmail.com", github: gh,
   formKey: "66bb09bc-1d95-4119-92a7-22fd9da98be8", // free access key from web3forms.com
   linkedin: "https://www.linkedin.com/in/hassan-ahmad-dar-a43719388/",
   photo: "/photo.jpg", cv: "/Hassan_Ahmad_CV.pdf",

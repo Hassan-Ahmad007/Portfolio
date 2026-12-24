@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 import * as S from "react-icons/si";
 import { TbBrandCSharp, TbBrandVscode, TbSql, TbCpu, TbEye, TbScan, TbBrain, TbDatabaseSearch, TbRobot, TbTrophy, TbMail, TbBrandLinkedin, TbMicrophone, TbBook, TbCash, TbMapPin, TbAlertTriangle } from "react-icons/tb";
-import { me, projects, fyp, volunteer, education, skills, awards, about } from "./data";
+import { me, projects as saved, fyp, volunteer, education, skills, awards, about } from "./data";
+import { fetchProjects } from "./supabase";
 import { Effects, Network, Count, Img } from "./effects";
 import Sparks from "./sparks";
 
@@ -18,8 +19,8 @@ const roles = ["AI/ML developer", "Full stack developer", "Hackathon builder"];
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const Out = ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 
-const Cover = ({ name, Icon = TbBrain }) => <div className="shot">
-  <Img sources={["png", "jpg", "jpeg", "webp"].map(e => `/projects/${slug(name)}.${e}`)} alt={`${name} screenshot`}
+const Cover = ({ name, src, Icon = TbBrain }) => <div className="shot">
+  <Img key={src || "local"} sources={src ? [src] : ["png", "jpg", "jpeg", "webp"].map(e => `/projects/${slug(name)}.${e}`)} alt={`${name} screenshot`}
     fallback={<div className="cover"><Icon /><span>{name}</span></div>} /></div>;
 
 function Card({ p, i }) {
@@ -29,9 +30,9 @@ function Card({ p, i }) {
     el.style.transform = `perspective(800px) rotateX(${((r.top + r.height / 2 - e.clientY) / r.height) * 7}deg) rotateY(${((e.clientX - r.left - r.width / 2) / r.width) * 7}deg)`;
   };
   return <article onPointerMove={tilt} onPointerLeave={e => (e.currentTarget.style.transform = "")} style={{ animationDelay: `${i * 70}ms` }}>
-    <Cover name={p.name} Icon={p.tags[0] === "AI/ML" ? TbBrain : S.SiReact} />
+    <Cover name={p.name} src={p.image} Icon={p.tags[0] === "AI/ML" ? TbBrain : S.SiReact} />
     <div className="body">
-      {events[p.name] && <span className="badge"><TbTrophy /> {events[p.name]}</span>}
+      {p.event && <span className="badge"><TbTrophy /> {p.event}</span>}
       <h3>{p.name}</h3><p>{p.text}</p>
       {p.note && <p className="note">{p.note}</p>}
       <small>{p.stack}</small>
@@ -71,8 +72,10 @@ export default function Home() {
   const [filter, setFilter] = useState("All");
   const [role, setRole] = useState(0);
   useEffect(() => { const t = setInterval(() => setRole(r => (r + 1) % roles.length), 2500); return () => clearInterval(t); }, []);
-  const hacks = hackathonNames.map(n => projects.find(p => p.name === n));
-  const others = projects.filter(p => !hackathonNames.includes(p.name) && (filter === "All" || p.tags.includes(filter)));
+  const [projects, setProjects] = useState(() => saved.map(p => ({ ...p, event: events[p.name] })));
+  useEffect(() => { fetchProjects().then(list => list && setProjects(list)); }, []);
+  const hacks = projects.filter(p => p.event);
+  const others = projects.filter(p => !p.event && (filter === "All" || p.tags.includes(filter)));
   return (
     <>
       <Effects />
